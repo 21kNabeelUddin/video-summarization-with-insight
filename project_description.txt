@@ -1,0 +1,135 @@
+Project Title:
+
+Person-Centric Video Summarization & Timestamp Overlay System (BriefCam-Style)
+
+Project Overview:
+
+The goal of this project is to build an intelligent video analysis system that detects, tracks, and summarizes person activity in videos. Unlike traditional multi-object tracking, this system generates a condensed video showing only the frames where people appear, regardless of when the original events occurred, while maintaining original appearance timestamps on each individual. This enables quick review of long videos by visualizing all person activity simultaneously, significantly reducing viewing time.
+
+Key Objectives:
+
+Person Detection & Tracking:
+
+Detect only people in each video frame.
+
+Track each person across frames using a unique ID.
+
+Handle occlusions, overlaps, and temporary disappearances.
+
+Timestamp Recording:
+
+Record the original video timestamp when each person appears.
+
+Maintain trajectory information for each individual.
+
+Condensed Video Summarization:
+
+Extract only the frames containing people from the original video.
+
+Compose a condensed video where all detected people are displayed simultaneously, even if they appeared at different times in the original video.
+
+Overlay original timestamps above each person in the condensed frames.
+
+Visualization & Output:
+
+Render bounding boxes around each person with unique IDs and timestamps.
+
+Output a condensed video summarizing all person activity efficiently.
+
+Optionally, generate statistics such as total presence duration and frequency of appearance for each person.
+
+Expected Output Example:
+
+For an original 10-minute video where 5 people appear at different times, the condensed output could look like this:
+
+----------------------------------------
+| Person A [09:31]   Person B [03:45] |
+| Person C [07:12]   Person D [08:50] |
+| Person E [05:20]                     |
+|                                      |
+|       Condensed Video Scene           |
+----------------------------------------
+
+
+Only frames with people are shown.
+
+Multiple persons from different original times are displayed together.
+
+Original timestamps are preserved and shown on top of each person.
+
+Proposed Pipeline:
+1. Video Frame Extraction:
+
+Read the input video frame by frame using OpenCV or an equivalent library.
+
+2. Person Detection:
+
+Detect people using a fast, pretrained detector like YOLOv8.
+
+Discard all non-person detections.
+
+3. Person Tracking:
+
+Track each person across frames using StrongSORT / DeepSORT / ByteTrack.
+
+Assign a unique ID and maintain their trajectory over time.
+
+4. Timestamp Recording:
+
+Record the original video timestamp for each frame a person appears.
+
+Maintain a log of appearance times and bounding boxes per person.
+
+5. Condensed Video Composition:
+
+Extract frames containing people.
+
+Composite multiple persons from different timestamps into a single frame.
+
+Overlay timestamps and IDs on each person using OpenCV.
+
+Merge all condensed frames into a final shortened video.
+
+6. Output & Visualization:
+
+Export the condensed video with bounding boxes, IDs, and timestamps.
+
+Generate summary statistics (optional):
+
+Total duration each person was present.
+
+Number of appearances.
+
+Trajectories over the condensed video.
+
+Technologies & Libraries:
+Component	Recommended Tools / Libraries
+Person Detection	YOLOv8 (pretrained on COCO person)
+Tracking	StrongSORT, DeepSORT, or ByteTrack
+Video Processing	OpenCV, MoviePy, FFmpeg
+Data Handling	NumPy, Pandas
+Optional Visualization	Matplotlib, Seaborn
+Unique Features:
+
+Focused solely on person activity, ignoring other objects (cars, pets, etc.).
+
+Generates a condensed video showing all people together in minimal runtime.
+
+Preserves original appearance timestamps for clarity.
+
+
+Provides per-person statistics and trajectories.
+
+Applications:
+
+Security video review and surveillance.
+
+Retail or office activity analysis.
+
+Sports or event analytics for identifying player movements.
+
+Any scenario where long videos contain sparse person activity and quick review is needed.
+
+
+Video → YOLOv8 (person detection) → StrongSORT/ByteTrack (tracking) 
+      → Extract only person frames → Compose condensed frames → Overlay timestamps → Condensed Video

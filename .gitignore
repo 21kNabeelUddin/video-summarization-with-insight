@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+venv3.11/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific - Ignore all video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+*.wmv
+*.webm
+
+# Ignore all output files
+src/output/
+output/
+
+
+# Ignore input videos (keep folder structure)
+src/input/*.mp4
+src/input/*.avi
+src/input/*.mov
+
+# YOLOv8 models (downloaded automatically)
+*.pt
+
+# Temporary files
+*.tmp
+*.log

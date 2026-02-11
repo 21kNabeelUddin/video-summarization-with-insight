@@ -1,0 +1,50 @@
+# ============================================
+# Python Version: 3.11.9 (REQUIRED)
+# ============================================
+# To activate the correct virtual environment:
+#   .\venv3.11\Scripts\activate
+# Then verify: python --version (should show Python 3.11.9)
+# ============================================
+
+# Core Deep Learning Framework with CUDA support
+# PyTorch 2.1.2 with CUDA 11.8 (compatible with Python 3.11.9)
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.1.2+cu118
+torchvision==0.16.2+cu118
+torchaudio==2.1.2+cu118
+
+# YOLOv8 for Person Detection
+ultralytics==8.1.24
+
+# Object Tracking Libraries (optional - using built-in tracker)
+# Note: ByteTrack dependencies removed due to compilation issues
+# The system uses a simple IoU-based tracker instead
+
+# Video Processing
+opencv-python==4.9.0.80
+opencv-contrib-python==4.9.0.80
+moviepy==1.0.3
+imageio==2.33.1
+imageio-ffmpeg==0.4.9
+
+# Data Processing
+numpy==1.26.3
+pandas==2.1.4
+scipy==1.11.4
+
+# Visualization
+matplotlib==3.8.2
+seaborn==0.13.1
+pillow==10.2.0
+
+# Progress Bars and Logging
+tqdm==4.66.1
+loguru==0.7.2
+
+# Configuration Management
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# Additional Utilities
+requests==2.31.0
+colorama==0.4.6
